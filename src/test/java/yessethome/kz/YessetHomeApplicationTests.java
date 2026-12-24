@@ -25,7 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "yesset.bootstrap-admin.login=root",
         "yesset.bootstrap-admin.password=root-password-1",
-        "yesset.photos.dir=build/test-photos"})
+        "yesset.photos.dir=target/test-photos"})
 @Import(TestcontainersConfig.class)
 class YessetHomeApplicationTests {
 

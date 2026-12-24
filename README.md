@@ -7,7 +7,7 @@ Implements the contract `api/openapi.yaml` and the rules in `docs/BACKEND.md` of
 
 ```sh
 docker compose up -d                              # PostgreSQL on localhost:5433
-SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun      # API on http://localhost:8080/api/v1
+SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run # API on http://localhost:8080/api/v1
 ```
 
 The `dev` profile seeds the demo data from `lib/api/mock/data.ts` and allows CORS from the Vite dev server.
@@ -15,9 +15,14 @@ Demo accounts: `admin / yesset-admin-2026`, `seller / yesset-seller-2026`.
 
 Frontend: `VITE_API_URL=http://localhost:8080/api/v1` in `.env.local`.
 
+## Build
+
+`./mvnw package` runs the tests and creates `target/yesset-home-0.0.1-SNAPSHOT.jar`.
+Maven runs on the JDK from `JAVA_HOME`, which must point to JDK 27.
+
 ## Tests
 
-`./gradlew test` (needs Docker: PostgreSQL in Testcontainers). Covers the acceptance checklist (§6).
+`./mvnw test` (needs Docker: PostgreSQL in Testcontainers). Covers the acceptance checklist (§6).
 
 ## Configuration (env)
 
