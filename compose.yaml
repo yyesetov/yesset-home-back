@@ -10,5 +10,21 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  # Started only with: docker compose --profile app up -d --build
+  app:
+    build: .
+    profiles: [app]
+    depends_on: [postgres]
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_URL: jdbc:postgresql://postgres:5432/yesset
+      YESSET_PHOTOS_URL_PREFIX: http://localhost:${APP_PORT:-8081}/api/v1/photos
+    ports:
+      - "${APP_PORT:-8081}:8080"
+    volumes:
+      - ./data/photos:/app/data/photos
+
 volumes:
   pgdata:
