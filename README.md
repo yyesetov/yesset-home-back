@@ -15,6 +15,19 @@ Demo accounts: `admin / yesset-admin-2026`, `seller / yesset-seller-2026`.
 
 Frontend: `VITE_API_URL=http://localhost:8080/api/v1` in `.env.local`.
 
+## Run in Docker
+
+```sh
+./mvnw package                                    # builds the jar that goes into the image (JDK 27)
+docker compose --profile app up -d --build        # PostgreSQL + API on http://localhost:8081/api/v1
+docker compose logs -f app                        # logs
+docker compose stop app                           # stop the API, keep the database
+```
+
+Repeat the first two commands after code changes. Without `--profile app` only PostgreSQL starts.
+`APP_PORT` changes the API port (default `8081`); photos are stored in `./data/photos`.
+The container uses the `dev` profile with the demo accounts above, so it is for local use only.
+
 ## Build
 
 `./mvnw package` runs the tests and creates `target/yesset-home-0.0.1-SNAPSHOT.jar`.
